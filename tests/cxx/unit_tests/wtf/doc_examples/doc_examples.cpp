@@ -88,6 +88,11 @@ TEST_CASE("doc_examples: restoring the type, convert", "[doc_examples]") {
     auto b = wtf::cast::convert<double, wtf::fp::policies::Convertible>(f);
     REQUIRE(b == Catch::Approx(3.14));
 
+    // Constructible: like Convertible, but also succeeds when the requested
+    // type can only be explicitly constructed from the held one.
+    auto d = wtf::cast::convert<double, wtf::fp::policies::Constructible>(f);
+    REQUIRE(d == Catch::Approx(3.14));
+
     // Widen: like Convertible, but only for conversions that cannot lose
     // precision (float -> double is fine; double -> float would throw).
     auto c = wtf::cast::convert<double, wtf::fp::policies::Widen>(f);

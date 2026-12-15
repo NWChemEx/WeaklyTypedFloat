@@ -50,6 +50,15 @@ private:
     std::string desc;
 };
 
+/// A type which can only be explicitly constructed from a double, e.g., for
+/// testing conversion policies which differ in whether they allow that
+class ExplicitFloat {
+public:
+    explicit ExplicitFloat(double v) : value(v) {}
+
+    double value;
+};
+
 } // namespace test_wtf
 
 WTF_REGISTER_FP_TYPE(test_wtf::MyCustomFloat);

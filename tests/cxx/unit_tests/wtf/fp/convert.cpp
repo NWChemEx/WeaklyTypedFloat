@@ -57,6 +57,34 @@ TEST_CASE("convert_to(FloatView<const Float>)", "[wtf]") {
                 Catch::Approx(3.14f));
     }
 
+    SECTION("Convertible: explicit-only construction throws") {
+        auto d = make_float(3.14);
+        REQUIRE_THROWS_AS((convert_to<ExplicitFloat, policies::Convertible>(d)),
+                          std::runtime_error);
+    }
+
+    SECTION("Constructible: widening succeeds") {
+        REQUIRE(convert_to<double, policies::Constructible>(f) ==
+                Catch::Approx(3.14).epsilon(1e-6));
+    }
+
+    SECTION("Constructible: narrowing also succeeds") {
+        auto d = make_float(3.14);
+        REQUIRE(convert_to<float, policies::Constructible>(d) ==
+                Catch::Approx(3.14f));
+    }
+
+    SECTION("Constructible: explicit-only construction succeeds") {
+        auto d = make_float(3.14);
+        REQUIRE(convert_to<ExplicitFloat, policies::Constructible>(d).value ==
+                3.14);
+    }
+
+    SECTION("Constructible: non-constructible type throws") {
+        REQUIRE_THROWS_AS((convert_to<std::string, policies::Constructible>(f)),
+                          std::runtime_error);
+    }
+
     SECTION("Widen: widening succeeds") {
         REQUIRE(convert_to<double, policies::Widen>(f) ==
                 Catch::Approx(3.14).epsilon(1e-6));

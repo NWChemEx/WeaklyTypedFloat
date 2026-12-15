@@ -45,6 +45,15 @@ TEST_CASE("convert_to(BufferView<const Float>)", "[wtf]") {
                           std::runtime_error);
     }
 
+    SECTION("Constructible converts to explicit-only types") {
+        auto result =
+          convert_to<ExplicitFloat, wtf::fp::policies::Constructible>(buffer);
+        REQUIRE(result.size() == 3);
+        REQUIRE(result[0].value == 1.0);
+        REQUIRE(result[1].value == 2.0);
+        REQUIRE(result[2].value == 3.0);
+    }
+
     SECTION("Works directly on a FloatBuffer, via as_view()") {
         auto result = convert_to<double, wtf::fp::policies::Widen>(buffer);
         REQUIRE(result.size() == 3);
