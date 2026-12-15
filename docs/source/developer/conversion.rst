@@ -178,7 +178,7 @@ Returning ``std::optional<T>`` lets a policy say "not applicable to this
 ``convert_to`` never returns a reference, every policy's ``convert`` returns
 a plain ``T`` by value -- there is no reference-result case to special-case.
 
-WTF ships three built-in policies. They are defined once, in
+WTF ships four built-in policies. They are defined once, in
 ``wtf::cast::policies`` (see `The wtf::cast component`_ below), and
 ``wtf::fp::policies`` is simply ``namespace policies = wtf::cast::policies;``,
 so they can be spelled either way:
@@ -194,6 +194,10 @@ so they can be spelled either way:
    // Convertible: succeeds whenever U is convertible to T.
    auto b = wtf::fp::convert_to<double, policies::Convertible>(f); // widens
 
+   // Constructible: like Convertible, but also succeeds when T can only be
+   // explicitly constructed from U.
+   auto d = wtf::fp::convert_to<double, policies::Constructible>(f); // widens
+
    // Widen: like Convertible, but only for conversions that cannot lose
    // precision.
    auto c = wtf::fp::convert_to<double, policies::Widen>(f);  // OK, widens
@@ -207,6 +211,12 @@ so they can be spelled either way:
   reference.
 - ``Convertible`` is engaged when ``std::convertible_to<U, T>`` (checked with
   ``if constexpr``), and returns ``static_cast<T>(value)``.
+- ``Constructible`` is engaged when ``std::constructible_from<T, U>``, and
+  returns ``static_cast<T>(value)``. Since every type ``U`` converts to is
+  also constructible from ``U``, ``Constructible`` allows everything
+  ``Convertible`` does, and additionally allows types whose constructor from
+  ``U`` is ``explicit`` (e.g. ``sigma::ThresholdedAffine``, which
+  ``Convertible`` rejects).
 - ``Widen`` is engaged only when ``type_traits::precision_v<T> >=
   type_traits::precision_v<U>``, reusing the existing
   ``wtf::type_traits::Precision`` trait

@@ -73,6 +73,9 @@ At present, WTF defines the following ``Policy``:
      - Only the exact type (same as ``cast``, but a copy).
    * - ``wtf::fp::policies::Convertible``
      - Any ``std::convertible_to``, including narrowing.
+   * - ``wtf::fp::policies::Constructible``
+     - Any ``std::constructible_from``, including ``explicit`` constructors
+       and narrowing.
    * - ``wtf::fp::policies::Widen``
      - Only conversions that cannot lose precision.
 

@@ -28,7 +28,8 @@
 namespace wtf::fp {
 
 /// The conversion policies wtf::fp::convert_to accepts. See
-/// wtf::cast::policies for the definitions of Match, Convertible, and Widen.
+/// wtf::cast::policies for the definitions of Match, Convertible,
+/// Constructible, and Widen.
 namespace policies = wtf::cast::policies;
 
 /** @brief Aliases an existing floating-point value.
@@ -458,7 +459,8 @@ IGNORE_DANGLING_REFERENCE T float_cast(FloatView<FloatType> fview) {
  *  storage, convert_to always returns a newly-constructed value and lets
  *  @p Policy decide whether/how to convert the held value to @p T. See
  *  docs/source/developer/conversion.rst for the full design and the
- *  built-in policies (wtf::fp::policies::Match, Convertible, Widen).
+ *  built-in policies (wtf::fp::policies::Match, Convertible, Constructible,
+ *  Widen).
  *
  *  @tparam T The type to convert the held value to.
  *  @tparam Policy The conversion policy to use. Must expose

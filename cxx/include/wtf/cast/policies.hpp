@@ -57,6 +57,27 @@ struct Convertible {
     }
 };
 
+/** @brief A `convert_to` policy allowing any explicit conversion.
+ *
+ *  `Constructible` is engaged whenever the requested type can be constructed
+ *  from the held type, even if that constructor is `explicit`. Every
+ *  conversion `Convertible` allows is also allowed by `Constructible`, but
+ *  not the other way around, e.g. `Constructible` allows converting a
+ *  `double` to a type whose constructor from `double` is `explicit`. Like
+ *  `Convertible`, `Constructible` allows narrowing conversions that may lose
+ *  precision (e.g. `double` to `float`).
+ */
+struct Constructible {
+    template<typename T, typename U>
+    static std::optional<T> convert(U&& value) {
+        if constexpr(std::constructible_from<T, std::decay_t<U>>) {
+            return static_cast<T>(value);
+        } else {
+            return std::nullopt;
+        }
+    }
+};
+
 /** @brief A `convert_to` policy allowing only conversions that can not lose
  *         precision.
  *
