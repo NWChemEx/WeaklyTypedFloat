@@ -257,7 +257,7 @@ logic lives in the <code class="docutils literal notranslate"><span class="pre">
 “bad cast” error message regardless of which policy is in use. Because
 <code class="docutils literal notranslate"><span class="pre">convert_to</span></code> never returns a reference, every policy’s <code class="docutils literal notranslate"><span class="pre">convert</span></code> returns
 a plain <code class="docutils literal notranslate"><span class="pre">T</span></code> by value – there is no reference-result case to special-case.</p>
-<p>WTF ships three built-in policies. They are defined once, in
+<p>WTF ships four built-in policies. They are defined once, in
 <code class="docutils literal notranslate"><span class="pre">wtf::cast::policies</span></code> (see <a class="reference internal" href="#the-wtf-cast-component">The wtf::cast component</a> below), and
 <code class="docutils literal notranslate"><span class="pre">wtf::fp::policies</span></code> is simply <code class="docutils literal notranslate"><span class="pre">namespace</span> <span class="pre">policies</span> <span class="pre">=</span> <span class="pre">wtf::cast::policies;</span></code>,
 so they can be spelled either way:</p>
@@ -269,6 +269,10 @@ so they can be spelled either way:</p>
 
 <span class="c1">// Convertible: succeeds whenever U is convertible to T.</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wtf</span><span class="o">::</span><span class="n">fp</span><span class="o">::</span><span class="n">convert_to</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="n">policies</span><span class="o">::</span><span class="n">Convertible</span><span class="o">&gt;</span><span class="p">(</span><span class="n">f</span><span class="p">);</span><span class="w"> </span><span class="c1">// widens</span>
+
+<span class="c1">// Constructible: like Convertible, but also succeeds when T can only be</span>
+<span class="c1">// explicitly constructed from U.</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wtf</span><span class="o">::</span><span class="n">fp</span><span class="o">::</span><span class="n">convert_to</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="n">policies</span><span class="o">::</span><span class="n">Constructible</span><span class="o">&gt;</span><span class="p">(</span><span class="n">f</span><span class="p">);</span><span class="w"> </span><span class="c1">// widens</span>
 
 <span class="c1">// Widen: like Convertible, but only for conversions that cannot lose</span>
 <span class="c1">// precision.</span>
@@ -285,6 +289,12 @@ from <code class="docutils literal notranslate"><span class="pre">float_cast&lt;
 reference.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Convertible</span></code> is engaged when <code class="docutils literal notranslate"><span class="pre">std::convertible_to&lt;U,</span> <span class="pre">T&gt;</span></code> (checked with
 <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">constexpr</span></code>), and returns <code class="docutils literal notranslate"><span class="pre">static_cast&lt;T&gt;(value)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Constructible</span></code> is engaged when <code class="docutils literal notranslate"><span class="pre">std::constructible_from&lt;T,</span> <span class="pre">U&gt;</span></code>, and
+returns <code class="docutils literal notranslate"><span class="pre">static_cast&lt;T&gt;(value)</span></code>. Since every type <code class="docutils literal notranslate"><span class="pre">U</span></code> converts to is
+also constructible from <code class="docutils literal notranslate"><span class="pre">U</span></code>, <code class="docutils literal notranslate"><span class="pre">Constructible</span></code> allows everything
+<code class="docutils literal notranslate"><span class="pre">Convertible</span></code> does, and additionally allows types whose constructor from
+<code class="docutils literal notranslate"><span class="pre">U</span></code> is <code class="docutils literal notranslate"><span class="pre">explicit</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">sigma::ThresholdedAffine</span></code>, which
+<code class="docutils literal notranslate"><span class="pre">Convertible</span></code> rejects).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Widen</span></code> is engaged only when <code class="docutils literal notranslate"><span class="pre">type_traits::precision_v&lt;T&gt;</span> <span class="pre">&gt;=</span>
 <span class="pre">type_traits::precision_v&lt;U&gt;</span></code>, reusing the existing
 <code class="docutils literal notranslate"><span class="pre">wtf::type_traits::Precision</span></code> trait

@@ -283,7 +283,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~FloatBase</b> ()=
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;concepts::WTFFloat FloatType&gt;<br />
 class wtf::fp::FloatView&lt; FloatType &gt;</div><p>Aliases an existing floating-point value. </p>
-<p>The conversion policies wtf::fp::convert_to accepts. See wtf::cast::policies for the definitions of Match, Convertible, and Widen. </p>
+<p>The conversion policies wtf::fp::convert_to accepts. See wtf::cast::policies for the definitions of Match, Convertible, Constructible, and Widen. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">FloatType</td><td>The type of wtf::Float this acts like. Must satisfy the concepts::WTFFloat concept.</td></tr>
@@ -1093,7 +1093,7 @@ template&lt;typename T , typename Policy  = policies::Match, typename TupleType 
 </div><div class="memdoc">
 
 <p>Policy-driven, always-by-value conversion of a held value to type <code>T</code>. </p>
-<p>Unlike float_cast, which requires <code>T</code> to exactly match the held type (up to cv-qualification) and may return a mutable alias into the held storage, convert_to always returns a newly-constructed value and lets <code>Policy</code> decide whether/how to convert the held value to <code>T</code>. See docs/source/developer/conversion.rst for the full design and the built-in policies (wtf::fp::policies::Match, Convertible, Widen).</p>
+<p>Unlike float_cast, which requires <code>T</code> to exactly match the held type (up to cv-qualification) and may return a mutable alias into the held storage, convert_to always returns a newly-constructed value and lets <code>Policy</code> decide whether/how to convert the held value to <code>T</code>. See docs/source/developer/conversion.rst for the full design and the built-in policies (wtf::fp::policies::Match, Convertible, Constructible, Widen).</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>The type to convert the held value to. </td></tr>

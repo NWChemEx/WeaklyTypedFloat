@@ -131,26 +131,40 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>};</div>
 </div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
-<div class="foldopen" id="foldopen00068" data-start="{" data-end="};">
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structwtf_1_1cast_1_1policies_1_1Widen.html">   68</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structwtf_1_1cast_1_1policies_1_1Widen.html">Widen</a> {</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keyword">static</span> std::optional&lt;T&gt; convert(U&amp;&amp; value) {</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keyword">using </span>clean_u = std::decay_t&lt;U&gt;;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(std::convertible_to&lt;clean_u, T&gt; &amp;&amp;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                     type_traits::precision_v&lt;T&gt; &gt;=</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>                       type_traits::precision_v&lt;clean_u&gt;) {</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(value);</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            <span class="keywordflow">return</span> std::nullopt;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        }</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    }</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>};</div>
+<div class="foldopen" id="foldopen00070" data-start="{" data-end="};">
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structwtf_1_1cast_1_1policies_1_1Constructible.html">   70</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structwtf_1_1cast_1_1policies_1_1Constructible.html">Constructible</a> {</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keyword">static</span> std::optional&lt;T&gt; convert(U&amp;&amp; value) {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(std::constructible_from&lt;T, std::decay_t&lt;U&gt;&gt;) {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(value);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>};</div>
 </div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>} <span class="comment">// namespace wtf::cast::policies</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="foldopen" id="foldopen00089" data-start="{" data-end="};">
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="structwtf_1_1cast_1_1policies_1_1Widen.html">   89</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structwtf_1_1cast_1_1policies_1_1Widen.html">Widen</a> {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keyword">static</span> std::optional&lt;T&gt; convert(U&amp;&amp; value) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keyword">using </span>clean_u = std::decay_t&lt;U&gt;;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(std::convertible_to&lt;clean_u, T&gt; &amp;&amp;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>                     type_traits::precision_v&lt;T&gt; &gt;=</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                       type_traits::precision_v&lt;clean_u&gt;) {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(value);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>            <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        }</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>};</div>
+</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>} <span class="comment">// namespace wtf::cast::policies</span></div>
+<div class="ttc" id="astructwtf_1_1cast_1_1policies_1_1Constructible_html"><div class="ttname"><a href="structwtf_1_1cast_1_1policies_1_1Constructible.html">wtf::cast::policies::Constructible</a></div><div class="ttdoc">A convert_to policy allowing any explicit conversion.</div><div class="ttdef"><b>Definition</b> policies.hpp:70</div></div>
 <div class="ttc" id="astructwtf_1_1cast_1_1policies_1_1Convertible_html"><div class="ttname"><a href="structwtf_1_1cast_1_1policies_1_1Convertible.html">wtf::cast::policies::Convertible</a></div><div class="ttdoc">A convert_to policy allowing any implicit conversion.</div><div class="ttdef"><b>Definition</b> policies.hpp:49</div></div>
 <div class="ttc" id="astructwtf_1_1cast_1_1policies_1_1Match_html"><div class="ttname"><a href="structwtf_1_1cast_1_1policies_1_1Match.html">wtf::cast::policies::Match</a></div><div class="ttdoc">The default convert_to policy: only exact-type conversions.</div><div class="ttdef"><b>Definition</b> policies.hpp:32</div></div>
-<div class="ttc" id="astructwtf_1_1cast_1_1policies_1_1Widen_html"><div class="ttname"><a href="structwtf_1_1cast_1_1policies_1_1Widen.html">wtf::cast::policies::Widen</a></div><div class="ttdoc">A convert_to policy allowing only conversions that can not lose precision.</div><div class="ttdef"><b>Definition</b> policies.hpp:68</div></div>
+<div class="ttc" id="astructwtf_1_1cast_1_1policies_1_1Widen_html"><div class="ttname"><a href="structwtf_1_1cast_1_1policies_1_1Widen.html">wtf::cast::policies::Widen</a></div><div class="ttdoc">A convert_to policy allowing only conversions that can not lose precision.</div><div class="ttdef"><b>Definition</b> policies.hpp:89</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

@@ -152,7 +152,11 @@ is actually stored as. This can be accomplished by
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wtf::fp::policies::Convertible</span></code></p></td>
 <td><p>Any <code class="docutils literal notranslate"><span class="pre">std::convertible_to</span></code>, including narrowing.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wtf::fp::policies::Widen</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wtf::fp::policies::Constructible</span></code></p></td>
+<td><p>Any <code class="docutils literal notranslate"><span class="pre">std::constructible_from</span></code>, including <code class="docutils literal notranslate"><span class="pre">explicit</span></code> constructors
+and narrowing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wtf::fp::policies::Widen</span></code></p></td>
 <td><p>Only conversions that cannot lose precision.</p></td>
 </tr>
 </tbody>
@@ -167,6 +171,11 @@ is actually stored as. This can be accomplished by
 <span class="c1">// requested one, even if precision could be lost.</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wtf</span><span class="o">::</span><span class="n">cast</span><span class="o">::</span><span class="n">convert</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="n">wtf</span><span class="o">::</span><span class="n">fp</span><span class="o">::</span><span class="n">policies</span><span class="o">::</span><span class="n">Convertible</span><span class="o">&gt;</span><span class="p">(</span><span class="n">f</span><span class="p">);</span>
 <span class="n">REQUIRE</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Catch</span><span class="o">::</span><span class="n">Approx</span><span class="p">(</span><span class="mf">3.14</span><span class="p">));</span>
+
+<span class="c1">// Constructible: like Convertible, but also succeeds when the requested</span>
+<span class="c1">// type can only be explicitly constructed from the held one.</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wtf</span><span class="o">::</span><span class="n">cast</span><span class="o">::</span><span class="n">convert</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="n">wtf</span><span class="o">::</span><span class="n">fp</span><span class="o">::</span><span class="n">policies</span><span class="o">::</span><span class="n">Constructible</span><span class="o">&gt;</span><span class="p">(</span><span class="n">f</span><span class="p">);</span>
+<span class="n">REQUIRE</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Catch</span><span class="o">::</span><span class="n">Approx</span><span class="p">(</span><span class="mf">3.14</span><span class="p">));</span>
 
 <span class="c1">// Widen: like Convertible, but only for conversions that cannot lose</span>
 <span class="c1">// precision (float -&gt; double is fine; double -&gt; float would throw).</span>
